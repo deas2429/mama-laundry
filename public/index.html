@@ -36,7 +36,6 @@ body {
 a {text-decoration:none;color:inherit}
 button,input,textarea,select {font:inherit}
 .container {width:90%;max-width:1180px;margin:auto}
-
 .hidden {display:none!important}
 
 /* NAVBAR */
@@ -85,7 +84,6 @@ header {
     padding:13px 20px;
     border-radius:30px;
 }
-
 
 .menu-btn {
     display:none;
@@ -272,6 +270,12 @@ section {padding:85px 0}
     min-height:45px;
 }
 
+.service-content p strong {
+    display:inline-block;
+    margin-top:8px;
+    color:var(--green);
+}
+
 .service-bottom {
     display:flex;
     justify-content:space-between;
@@ -310,11 +314,12 @@ section {padding:85px 0}
     padding:20px 5px;
     border-bottom:1px solid var(--border);
     font-size:14px;
+    gap:15px;
 }
 
 .price-item:last-child {border:none}
 .price-item span {color:#68736a}
-.price-item b {color:var(--green)}
+.price-item b {color:var(--green);white-space:nowrap}
 
 /* FORM PEMESANAN */
 
@@ -443,11 +448,6 @@ section {padding:85px 0}
     margin-top:20px;
 }
 
-.submit-btn:disabled {
-    opacity:.6;
-    cursor:not-allowed;
-}
-
 /* HASIL */
 
 .result {
@@ -559,6 +559,7 @@ footer {
     .form-container,.order-info {padding:22px}
     .about-content {grid-template-columns:1fr}
     .total-box {flex-direction:column;align-items:flex-start;gap:10px}
+    .price-table {padding:10px 18px}
 }
 </style>
 </head>
@@ -569,7 +570,7 @@ footer {
     <div class="container navbar">
         <a href="#home" class="logo" id="logoLink">🧺 Mama <span>Laundry.</span></a>
 
-        <button class="menu-btn" id="menuBtn">☰</button>
+        <button class="menu-btn" id="menuBtn" type="button">☰</button>
 
         <nav class="nav-links" id="navLinks">
             <a href="#home" class="customer-link">Home</a>
@@ -581,9 +582,9 @@ footer {
     </div>
 </header>
 
-<!-- HALAMAN PELANGGAN -->
-
 <div id="halamanPelanggan">
+
+    <!-- HERO -->
 
     <div class="hero" id="home">
         <div class="container hero-content">
@@ -616,11 +617,7 @@ footer {
                 <p>Perawatan terbaik untuk setiap pakaianmu.</p>
             </div>
 
-            <div class="services-grid" id="daftarLayanan">
-                <div class="service-card">
-                    <div class="service-content">Memuat layanan...</div>
-                </div>
-            </div>
+            <div class="services-grid" id="daftarLayanan"></div>
         </div>
     </section>
 
@@ -634,9 +631,7 @@ footer {
                 <p>Harga transparan sesuai layanan pilihanmu.</p>
             </div>
 
-            <div class="price-table" id="daftarHarga">
-                <p style="text-align:center;padding:20px">Memuat harga...</p>
-            </div>
+            <div class="price-table" id="daftarHarga"></div>
         </div>
     </section>
 
@@ -653,12 +648,14 @@ footer {
             <div class="order-layout">
                 <div class="order-info">
                     <img src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=800" alt="Laundry service">
+
                     <h3>Praktis dan mudah!</h3>
                     <p>
                         Cukup isi data pesanan, pilih layanan,
                         dan masukkan berat cucian. Estimasi harga
                         dihitung secara otomatis.
                     </p>
+
                     <div class="info-point"><span>📝</span> Isi data pemesanan</div>
                     <div class="info-point"><span>🧺</span> Pilih layanan laundry</div>
                     <div class="info-point"><span>💰</span> Lihat estimasi harga</div>
@@ -681,7 +678,7 @@ footer {
 
                         <label for="layananSelect">Pilih Layanan</label>
                         <select id="layananSelect" required>
-                            <option value="">Memuat layanan...</option>
+                            <option value="">Pilih layanan</option>
                         </select>
 
                         <label for="berat">Berat Cucian (kg)</label>
@@ -714,6 +711,7 @@ footer {
 
             <div class="about-content">
                 <img src="https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?w=800" alt="Proses laundry">
+
                 <p>
                     Mama Laundry hadir sebagai solusi praktis untuk
                     kebutuhan mencuci pakaian sehari-hari. Kami
@@ -731,6 +729,7 @@ footer {
         <div class="container">
             <h2>Yuk, Laundry di Mama Laundry!</h2>
             <p>Butuh informasi lebih lanjut? Hubungi kami melalui WhatsApp.</p>
+
             <a class="btn" href="https://wa.me/6289654854262" target="_blank" rel="noopener">
                 Hubungi WhatsApp ↗
             </a>
@@ -745,9 +744,57 @@ footer {
 </div>
 
 <script>
-const API = "http://localhost:5000";
 
-let dataLayanan = [];
+/* DATA LAYANAN TANPA DATABASE */
+
+const dataLayanan = [
+    {
+        id: 1,
+        nama_layanan: "Cuci Basah",
+        harga: 7000,
+        estimasi: "2-3 hari",
+        deskripsi: "Cuci pakaian tanpa setrika"
+    },
+    {
+        id: 2,
+        nama_layanan: "Cuci Kering",
+        harga: 7000,
+        estimasi: "2-3 hari",
+        deskripsi: "Cuci, pengeringan, dan pelipatan pakaian"
+    },
+    {
+        id: 3,
+        nama_layanan: "Cuci Setrika",
+        harga: 8000,
+        estimasi: "2-3 hari",
+        deskripsi: "Cuci, keringkan, dan setrika pakaian"
+    },
+    {
+        id: 4,
+        nama_layanan: "Cuci Express",
+        harga: 10000,
+        estimasi: "1 hari",
+        deskripsi: "Layanan cuci dan setrika express"
+    },
+    {
+        id: 5,
+        nama_layanan: "Setrika Saja",
+        harga: 5000,
+        estimasi: "1-2 hari",
+        deskripsi: "Setrika pakaian saja"
+    },
+    {
+        id: 6,
+        nama_layanan: "Cuci Bedcover",
+        harga: 15000,
+        estimasi: "3-4 hari",
+        deskripsi: "Pencucian bedcover"
+    }
+];
+
+/* NOMOR WHATSAPP */
+
+const NOMOR_WA = "6289654854262";
 
 /* FUNGSI UMUM */
 
@@ -757,11 +804,11 @@ function rupiah(angka) {
 
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&":"&amp;",
-        "<":"&lt;",
-        ">":"&gt;",
-        '"':"&quot;",
-        "'":"&#39;"
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
     }[char]));
 }
 
@@ -782,120 +829,99 @@ document.querySelectorAll(".customer-link").forEach(link => {
 function gambarLayanan(nama) {
     const n = nama.toLowerCase();
 
-    if(n.includes("basah"))
+    if (n.includes("basah"))
         return "https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=800";
 
-    if(n.includes("kering"))
+    if (n.includes("kering"))
         return "https://images.unsplash.com/photo-1521656693074-0ef32e80a5d5?w=800";
 
-    if(n.includes("setrika"))
+    if (n.includes("setrika"))
         return "https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?w=800";
 
-    if(n.includes("express"))
+    if (n.includes("express"))
         return "https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=800";
 
-    if(n.includes("bedcover"))
+    if (n.includes("bedcover"))
         return "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800";
 
     return "https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?w=800";
 }
 
-/* LOAD LAYANAN DARI DATABASE */
+/* TAMPILKAN LAYANAN DAN HARGA */
 
-async function loadLayanan() {
+function tampilkanLayanan() {
     const select = document.getElementById("layananSelect");
     const cards = document.getElementById("daftarLayanan");
     const harga = document.getElementById("daftarHarga");
 
-    try {
-        const response = await fetch(`${API}/api/layanan`);
+    select.innerHTML = '<option value="">Pilih layanan</option>';
+    cards.innerHTML = "";
+    harga.innerHTML = "";
 
-        if(!response.ok) {
-            throw new Error("Gagal mengambil data layanan.");
-        }
+    dataLayanan.forEach(item => {
 
-        dataLayanan = await response.json();
+        // Tambahkan pilihan layanan ke form
+        const option = document.createElement("option");
+        option.value = item.id;
+        option.textContent = `${item.nama_layanan} - ${rupiah(item.harga)}/kg`;
+        select.appendChild(option);
 
-        if(!Array.isArray(dataLayanan) || dataLayanan.length === 0) {
-            throw new Error("Belum ada layanan di database.");
-        }
+        // Tampilkan kartu layanan
+        const foto = gambarLayanan(item.nama_layanan);
 
-        select.innerHTML = '<option value="">Pilih layanan</option>';
-        cards.innerHTML = "";
-        harga.innerHTML = "";
-
-        dataLayanan.forEach(item => {
-            const option = document.createElement("option");
-            option.value = item.id;
-            option.textContent = `${item.nama_layanan} - ${rupiah(item.harga)}/kg`;
-            select.appendChild(option);
-
-            const foto = gambarLayanan(item.nama_layanan);
-
-            cards.innerHTML += `
-                <article class="service-card">
-                    <div class="service-image-wrap">
-                        <img src="${foto}"
-                             class="service-photo"
-                             alt="${escapeHTML(item.nama_layanan)}"
-                             loading="lazy">
-                    </div>
-
-                    <div class="service-content">
-                        <h3>${escapeHTML(item.nama_layanan)}</h3>
-                        <p>${escapeHTML(item.deskripsi || "Perawatan pakaian agar bersih, wangi, dan nyaman digunakan.")}</p>
-
-                        <div class="service-bottom">
-                            <b>${rupiah(item.harga)}/kg</b>
-                            <span>✦ Premium Care</span>
-                        </div>
-                    </div>
-                </article>
-            `;
-
-            harga.innerHTML += `
-                <div class="price-item">
-                    <span>${escapeHTML(item.nama_layanan)}</span>
-                    <b>${rupiah(item.harga)}/kg</b>
+        cards.innerHTML += `
+            <article class="service-card">
+                <div class="service-image-wrap">
+                    <img
+                        src="${foto}"
+                        class="service-photo"
+                        alt="${escapeHTML(item.nama_layanan)}"
+                        loading="lazy"
+                    >
                 </div>
-            `;
-        });
 
-        hitungHarga();
-
-    } catch(error) {
-        dataLayanan = [];
-
-        cards.innerHTML = `
-            <div class="service-card">
                 <div class="service-content">
-                    <h3>Layanan belum tersedia</h3>
-                    <p>${escapeHTML(error.message)}</p>
+                    <h3>${escapeHTML(item.nama_layanan)}</h3>
+
+                    <p>
+                        ${escapeHTML(item.deskripsi)}
+                        <strong>Estimasi: ${escapeHTML(item.estimasi)}</strong>
+                    </p>
+
+                    <div class="service-bottom">
+                        <b>${rupiah(item.harga)}/kg</b>
+                        <span>✦ Premium Care</span>
+                    </div>
                 </div>
+            </article>
+        `;
+
+        // Tampilkan daftar harga
+        harga.innerHTML += `
+            <div class="price-item">
+                <span>${escapeHTML(item.nama_layanan)}</span>
+                <b>${rupiah(item.harga)}/kg</b>
             </div>
         `;
+    });
 
-        harga.innerHTML = `
-            <p style="padding:20px;text-align:center">
-                ${escapeHTML(error.message)}
-            </p>
-        `;
-
-        select.innerHTML = '<option value="">Layanan tidak tersedia</option>';
-    }
+    hitungHarga();
 }
 
-/* HITUNG HARGA */
+/* HITUNG TOTAL HARGA */
 
 function hitungHarga() {
     const id = document.getElementById("layananSelect").value;
     const berat = Number(document.getElementById("berat").value);
 
-    const layanan = dataLayanan.find(item => item.id == id);
+    const layanan = dataLayanan.find(
+        item => String(item.id) === String(id)
+    );
 
-    if(layanan && berat > 0) {
-        document.getElementById("totalHarga").textContent =
-            rupiah(Number(layanan.harga) * berat);
+    if (layanan && berat > 0) {
+        const total = Number(layanan.harga) * berat;
+
+        document.getElementById("totalHarga").textContent = rupiah(total);
     } else {
         document.getElementById("totalHarga").textContent = "Rp0";
     }
@@ -904,11 +930,7 @@ function hitungHarga() {
 document.getElementById("layananSelect").addEventListener("change", hitungHarga);
 document.getElementById("berat").addEventListener("input", hitungHarga);
 
-/* KIRIM PESANAN LANGSUNG KE WHATSAPP */
-
-// Gunakan nomor WhatsApp yang sama dengan tombol Hubungi WhatsApp di bawah.
-// Format: kode negara + nomor, tanpa tanda +, spasi, atau angka 0 di depan.
-const NOMOR_WA = "6289654854262";
+/* KIRIM PESANAN KE WHATSAPP */
 
 document.getElementById("formLaundry").addEventListener("submit", function(e) {
     e.preventDefault();
@@ -920,15 +942,26 @@ document.getElementById("formLaundry").addEventListener("submit", function(e) {
     const alamat = document.getElementById("alamat").value.trim();
     const layananId = document.getElementById("layananSelect").value;
     const berat = Number(document.getElementById("berat").value);
-    const layanan = dataLayanan.find(item => String(item.id) === String(layananId));
 
-    if (!nama || !noHp || !alamat || !layanan || !Number.isFinite(berat) || berat <= 0) {
+    const layanan = dataLayanan.find(
+        item => String(item.id) === String(layananId)
+    );
+
+    if (
+        !nama ||
+        !noHp ||
+        !alamat ||
+        !layanan ||
+        !Number.isFinite(berat) ||
+        berat <= 0
+    ) {
         hasil.className = "result error";
         hasil.textContent = "Lengkapi semua data dan pilih layanan dengan benar.";
         return;
     }
 
     const totalHarga = Number(layanan.harga) * berat;
+
     const pesan = [
         "Halo Mama Laundry, saya ingin memesan laundry.",
         "",
@@ -938,27 +971,33 @@ document.getElementById("formLaundry").addEventListener("submit", function(e) {
         `Alamat: ${alamat}`,
         `Layanan: ${layanan.nama_layanan}`,
         `Berat cucian: ${berat} kg`,
+        `Estimasi pengerjaan: ${layanan.estimasi}`,
         `Estimasi total: ${rupiah(totalHarga)}`,
         "",
         "Mohon konfirmasi pesanan saya. Terima kasih."
     ].join("\n");
 
-    const urlWhatsApp = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesan)}`;
+    const urlWhatsApp =
+        `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesan)}`;
+
     const jendelaWhatsApp = window.open(urlWhatsApp, "_blank");
 
     if (!jendelaWhatsApp) {
         hasil.className = "result error";
-        hasil.textContent = "WhatsApp tidak terbuka. Izinkan pop-up untuk website ini, lalu coba lagi.";
+        hasil.textContent =
+            "WhatsApp tidak terbuka. Izinkan pop-up untuk website ini, lalu coba lagi.";
         return;
     }
 
     hasil.className = "result success";
-    hasil.textContent = "Detail pesanan sudah disiapkan di WhatsApp. Periksa kembali pesannya, lalu tekan Kirim.";
+    hasil.textContent =
+        "Detail pesanan sudah disiapkan di WhatsApp. Periksa kembali pesannya, lalu tekan Kirim.";
 });
 
 /* JALANKAN WEBSITE */
 
-loadLayanan();
+tampilkanLayanan();
+
 </script>
 
 </body>
