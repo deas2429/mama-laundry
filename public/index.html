@@ -38,8 +38,6 @@ button,input,textarea,select {font:inherit}
 .container {width:90%;max-width:1180px;margin:auto}
 .hidden {display:none!important}
 
-/* NAVBAR */
-
 header {
     position:sticky;
     top:0;
@@ -94,8 +92,6 @@ header {
     cursor:pointer;
 }
 
-/* BUTTON */
-
 .btn {
     display:inline-flex;
     justify-content:center;
@@ -121,8 +117,6 @@ header {
     color:var(--dark);
     margin-left:8px;
 }
-
-/* HERO */
 
 .hero {
     background:#f0f5ef;
@@ -186,8 +180,6 @@ header {
     font-weight:800;
 }
 
-/* SECTION */
-
 section {padding:85px 0}
 
 .section-heading {
@@ -214,8 +206,6 @@ section {padding:85px 0}
     font-size:14px;
     color:var(--muted);
 }
-
-/* LAYANAN */
 
 #layanan,.order-section {background:var(--cream)}
 
@@ -295,8 +285,6 @@ section {padding:85px 0}
     font-size:11px;
 }
 
-/* HARGA */
-
 .price-section {background:white}
 
 .price-table {
@@ -320,8 +308,6 @@ section {padding:85px 0}
 .price-item:last-child {border:none}
 .price-item span {color:#68736a}
 .price-item b {color:var(--green);white-space:nowrap}
-
-/* FORM PEMESANAN */
 
 .order-layout {
     display:grid;
@@ -448,8 +434,6 @@ section {padding:85px 0}
     margin-top:20px;
 }
 
-/* HASIL */
-
 .result {
     display:none;
     padding:17px;
@@ -472,8 +456,6 @@ section {padding:85px 0}
     color:#b43b36;
 }
 
-/* TENTANG */
-
 .about-content {
     max-width:800px;
     margin:auto;
@@ -495,8 +477,6 @@ section {padding:85px 0}
     font-size:14px;
     line-height:2;
 }
-
-/* KONTAK */
 
 .contact {
     background:var(--dark);
@@ -530,8 +510,6 @@ footer {
     font-size:12px;
     line-height:1.9;
 }
-
-/* RESPONSIVE */
 
 @media(max-width:850px) {
     .hero-content,.order-layout {grid-template-columns:1fr}
@@ -584,8 +562,6 @@ footer {
 
 <div id="halamanPelanggan">
 
-    <!-- HERO -->
-
     <div class="hero" id="home">
         <div class="container hero-content">
             <div>
@@ -607,8 +583,6 @@ footer {
         </div>
     </div>
 
-    <!-- LAYANAN -->
-
     <section id="layanan">
         <div class="container">
             <div class="section-heading">
@@ -621,21 +595,21 @@ footer {
         </div>
     </section>
 
-    <!-- HARGA -->
-
     <section class="price-section" id="harga">
         <div class="container">
             <div class="section-heading">
                 <small>Price List</small>
                 <h2>Daftar Harga</h2>
-                <p>Harga transparan sesuai layanan pilihanmu.</p>
+                <p>Harga layanan dihitung berdasarkan hasil penimbangan pakaian di outlet.</p>
             </div>
 
             <div class="price-table" id="daftarHarga"></div>
+
+            <p style="text-align:center;color:var(--muted);font-size:12px;line-height:1.8;margin:18px auto 0;max-width:650px">
+                * Harga dihitung berdasarkan berat aktual pakaian. Penimbangan dilakukan oleh petugas Mama Laundry, jadi pelanggan tidak perlu menimbang sendiri.
+            </p>
         </div>
     </section>
-
-    <!-- PEMESANAN -->
 
     <section class="order-section" id="pemesanan">
         <div class="container">
@@ -651,15 +625,15 @@ footer {
 
                     <h3>Praktis dan mudah!</h3>
                     <p>
-                        Cukup isi data pesanan, pilih layanan,
-                        dan masukkan berat cucian. Estimasi harga
-                        dihitung secara otomatis.
+                        Pilih layanan dan metode pemesanan yang kamu inginkan.
+                        Untuk antar jemput, isi alamat serta tanggal penjemputan.
+                        Harga akhir dikonfirmasi setelah pakaian ditimbang oleh petugas.
                     </p>
 
                     <div class="info-point"><span>📝</span> Isi data pemesanan</div>
                     <div class="info-point"><span>🧺</span> Pilih layanan laundry</div>
-                    <div class="info-point"><span>💰</span> Lihat estimasi harga</div>
-                    <div class="info-point"><span>💬</span> Kirim pesanan melalui WhatsApp</div>
+                    <div class="info-point"><span>🚚</span> Pilih antar jemput atau datang langsung</div>
+                    <div class="info-point"><span>💬</span> Konfirmasi pesanan melalui WhatsApp</div>
                 </div>
 
                 <div class="form-container">
@@ -673,21 +647,38 @@ footer {
                         <label for="no_hp">Nomor HP</label>
                         <input type="tel" id="no_hp" placeholder="Contoh: 081234567890" required>
 
-                        <label for="alamat">Alamat Lengkap</label>
-                        <textarea id="alamat" placeholder="Masukkan alamat lengkap" required></textarea>
-
                         <label for="layananSelect">Pilih Layanan</label>
                         <select id="layananSelect" required>
                             <option value="">Pilih layanan</option>
                         </select>
 
-                        <label for="berat">Berat Cucian (kg)</label>
-                        <input type="number" id="berat" min="0.1" step="0.1" placeholder="Contoh: 2" required>
+                        <label for="metodePesanan">Metode Pemesanan</label>
+                        <select id="metodePesanan" required>
+                            <option value="">Pilih metode pemesanan</option>
+                            <option value="Antar Jemput">Antar Jemput Laundry</option>
+                            <option value="Datang Langsung">Datang Langsung ke Outlet</option>
+                        </select>
+
+                        <div id="pickupFields" class="hidden">
+                            <label for="alamat">Alamat Penjemputan</label>
+                            <textarea id="alamat" placeholder="Masukkan alamat lengkap penjemputan"></textarea>
+
+                            <label for="tanggalJemput">Tanggal Penjemputan</label>
+                            <input type="date" id="tanggalJemput">
+                        </div>
+
+                        <label for="catatan">Catatan Tambahan (Opsional)</label>
+                        <textarea id="catatan" placeholder="Contoh: pakaian memiliki noda atau instruksi khusus"></textarea>
 
                         <div class="total-box">
-                            <p>Estimasi Total Harga</p>
-                            <h2 id="totalHarga">Rp0</h2>
+                            <p>Informasi Harga</p>
+                            <h2 style="font-size:16px">Dikonfirmasi petugas</h2>
                         </div>
+
+                        <p style="font-size:12px;color:#89928a;line-height:1.7;margin-top:12px">
+                            Harga akhir akan dikonfirmasi setelah pakaian ditimbang oleh petugas.
+                            Kamu tidak perlu menimbang pakaian sendiri.
+                        </p>
 
                         <button type="submit" class="btn submit-btn" id="btnPesan">
                             Kirim Pesanan ↗
@@ -699,8 +690,6 @@ footer {
             </div>
         </div>
     </section>
-
-    <!-- TENTANG -->
 
     <section id="tentang">
         <div class="container">
@@ -723,8 +712,6 @@ footer {
         </div>
     </section>
 
-    <!-- KONTAK -->
-
     <section class="contact">
         <div class="container">
             <h2>Yuk, Laundry di Mama Laundry!</h2>
@@ -744,7 +731,6 @@ footer {
 </div>
 
 <script>
-
 /* DATA LAYANAN TANPA DATABASE */
 
 const dataLayanan = [
@@ -859,14 +845,11 @@ function tampilkanLayanan() {
     harga.innerHTML = "";
 
     dataLayanan.forEach(item => {
-
-        // Tambahkan pilihan layanan ke form
         const option = document.createElement("option");
         option.value = item.id;
-        option.textContent = `${item.nama_layanan} - ${rupiah(item.harga)}/kg`;
+        option.textContent = `${item.nama_layanan} - ${rupiah(item.harga)}/kg (ditimbang di outlet)`;
         select.appendChild(option);
 
-        // Tampilkan kartu layanan
         const foto = gambarLayanan(item.nama_layanan);
 
         cards.innerHTML += `
@@ -896,7 +879,6 @@ function tampilkanLayanan() {
             </article>
         `;
 
-        // Tampilkan daftar harga
         harga.innerHTML += `
             <div class="price-item">
                 <span>${escapeHTML(item.nama_layanan)}</span>
@@ -904,31 +886,35 @@ function tampilkanLayanan() {
             </div>
         `;
     });
-
-    hitungHarga();
 }
 
-/* HITUNG TOTAL HARGA */
+/* METODE ANTAR JEMPUT */
 
-function hitungHarga() {
-    const id = document.getElementById("layananSelect").value;
-    const berat = Number(document.getElementById("berat").value);
+const metodePesanan = document.getElementById("metodePesanan");
+const pickupFields = document.getElementById("pickupFields");
+const alamatInput = document.getElementById("alamat");
+const tanggalJemputInput = document.getElementById("tanggalJemput");
 
-    const layanan = dataLayanan.find(
-        item => String(item.id) === String(id)
-    );
+const hariIni = new Date();
+const offset = hariIni.getTimezoneOffset();
+const tanggalLokal = new Date(hariIni.getTime() - offset * 60 * 1000)
+    .toISOString()
+    .split("T")[0];
 
-    if (layanan && berat > 0) {
-        const total = Number(layanan.harga) * berat;
+tanggalJemputInput.min = tanggalLokal;
 
-        document.getElementById("totalHarga").textContent = rupiah(total);
-    } else {
-        document.getElementById("totalHarga").textContent = "Rp0";
+metodePesanan.addEventListener("change", function() {
+    const perluJemput = this.value === "Antar Jemput";
+
+    pickupFields.classList.toggle("hidden", !perluJemput);
+    alamatInput.required = perluJemput;
+    tanggalJemputInput.required = perluJemput;
+
+    if (!perluJemput) {
+        alamatInput.value = "";
+        tanggalJemputInput.value = "";
     }
-}
-
-document.getElementById("layananSelect").addEventListener("change", hitungHarga);
-document.getElementById("berat").addEventListener("input", hitungHarga);
+});
 
 /* KIRIM PESANAN KE WHATSAPP */
 
@@ -939,28 +925,29 @@ document.getElementById("formLaundry").addEventListener("submit", function(e) {
 
     const nama = document.getElementById("nama").value.trim();
     const noHp = document.getElementById("no_hp").value.trim();
-    const alamat = document.getElementById("alamat").value.trim();
     const layananId = document.getElementById("layananSelect").value;
-    const berat = Number(document.getElementById("berat").value);
+    const metode = metodePesanan.value;
+    const alamat = alamatInput.value.trim();
+    const tanggalJemput = tanggalJemputInput.value;
+    const catatan = document.getElementById("catatan").value.trim();
 
     const layanan = dataLayanan.find(
         item => String(item.id) === String(layananId)
     );
 
+    const perluJemput = metode === "Antar Jemput";
+
     if (
         !nama ||
         !noHp ||
-        !alamat ||
         !layanan ||
-        !Number.isFinite(berat) ||
-        berat <= 0
+        !metode ||
+        (perluJemput && (!alamat || !tanggalJemput))
     ) {
         hasil.className = "result error";
-        hasil.textContent = "Lengkapi semua data dan pilih layanan dengan benar.";
+        hasil.textContent = "Lengkapi data pemesanan sesuai metode yang dipilih.";
         return;
     }
-
-    const totalHarga = Number(layanan.harga) * berat;
 
     const pesan = [
         "Halo Mama Laundry, saya ingin memesan laundry.",
@@ -968,13 +955,16 @@ document.getElementById("formLaundry").addEventListener("submit", function(e) {
         "*Detail Pesanan*",
         `Nama: ${nama}`,
         `Nomor HP: ${noHp}`,
-        `Alamat: ${alamat}`,
         `Layanan: ${layanan.nama_layanan}`,
-        `Berat cucian: ${berat} kg`,
+        `Metode Pemesanan: ${metode}`,
+        ...(perluJemput ? [
+            `Alamat Penjemputan: ${alamat}`,
+            `Tanggal Penjemputan: ${tanggalJemput}`
+        ] : []),
         `Estimasi pengerjaan: ${layanan.estimasi}`,
-        `Estimasi total: ${rupiah(totalHarga)}`,
+        ...(catatan ? [`Catatan: ${catatan}`] : []),
         "",
-        "Mohon konfirmasi pesanan saya. Terima kasih."
+        "Mohon konfirmasi pesanan dan total harga setelah pakaian ditimbang. Terima kasih."
     ].join("\n");
 
     const urlWhatsApp =
@@ -997,7 +987,6 @@ document.getElementById("formLaundry").addEventListener("submit", function(e) {
 /* JALANKAN WEBSITE */
 
 tampilkanLayanan();
-
 </script>
 
 </body>
